@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>225 ОРБ • 1-ша розвідувальна рота — Збір на пікап 4×4</title>
+  <meta name="description" content="1-ша розвідувальна рота 225-го розвідувального батальйону збирає на повнопривідний пікап для виконання бойових завдань." />
+  <meta property="og:title" content="225 ОРБ • 1-ша розвідувальна рота — Пікап 4×4" />
+  <meta property="og:description" content="Збір на повнопривідний пікап для виконання бойових завдань." />
+  <meta property="og:image" content="/pickup-hero.jpg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body class="bg-[#090a09] text-zinc-100 antialiased selection:bg-lime-400/20 selection:text-lime-200 overflow-x-hidden">
+  <!-- Subtle interactive tactical grid & spotlight -->
+  <div id="spotlight" class="pointer-events-none fixed inset-0 z-0 transition-opacity duration-300"></div>
+  <canvas id="topoCanvas" class="pointer-events-none fixed inset-0 z-0 opacity-35"></canvas>
+
+  <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 py-6 sm:py-10 space-y-16 sm:space-y-24">
+    <!-- Minimal Header -->
+    <header class="flex items-center justify-between border-b border-zinc-800/80 pb-5">
+      <div class="flex items-center gap-3">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-lime-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-lime-400"></span>
+        </span>
+        <span class="text-xs font-mono uppercase tracking-[0.2em] text-zinc-300">
+          225 ОРБ • 1-ша розвідувальна рота
+        </span>
+      </div>
+      <a href="#donate" class="text-xs font-mono uppercase tracking-widest px-4 py-2 rounded-full border border-zinc-700/80 text-zinc-200 hover:border-lime-400/70 hover:text-lime-300 transition-colors">
+        Підтримати
+      </a>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="lg:col-span-6 space-y-6 reveal">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900/90 border border-zinc-800 text-[11px] font-mono uppercase tracking-widest text-lime-300/90">
+          <span>Збір відкрито</span>
+          <span class="text-zinc-600">•</span>
+          <span>4×4 Бойова мобільність</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.05] text-white">
+          Повнопривідний пікап для <span class="text-transparent bg-clip-text bg-gradient-to-r from-lime-300 to-emerald-400">розвідки</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-xl">
+          <strong class="text-zinc-200 font-medium">1-ша розвідувальна рота 225-го розвідувального батальйону</strong> збирає на надійний повнопривідний пікап для виконання бойових завдань, виходу на позиції та евакуації.
+        </p>
+
+        <!-- Live Progress Box -->
+        <div class="p-5 rounded-2xl bg-zinc-900/60 backdrop-blur-md border border-zinc-800/90 space-y-3.5">
+          <div class="flex items-baseline justify-between gap-4">
+            <div>
+              <span class="block text-[11px] font-mono uppercase tracking-widest text-zinc-500">Зібрано зараз</span>
+              <span id="raisedAmount" class="text-2xl sm:text-3xl font-mono font-semibold text-white">0 ₴</span>
+            </div>
+            <div class="text-right">
+              <span class="block text-[11px] font-mono uppercase tracking-widest text-zinc-500">Ціль збору</span>
+              <span id="goalAmount" class="text-base sm:text-lg font-mono text-zinc-400">380 000 ₴</span>
+            </div>
+          </div>
+
+          <div class="relative w-full h-2.5 bg-zinc-800/90 rounded-full overflow-hidden">
+            <div id="progressFill" class="progress-shimmer h-full rounded-full bg-gradient-to-r from-lime-400 via-emerald-400 to-lime-300 transition-all duration-1000 ease-out" style="width: 0%"></div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs font-mono text-zinc-400">
+            <span id="progressPercent" class="text-lime-300">0%</span>
+            <span id="sourceBadge" class="text-zinc-500">Оновлення...</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="#donate" class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-lime-400 text-zinc-950 font-semibold text-sm hover:bg-lime-300 transition-all hover:scale-[1.02] active:scale-[0.98]">
+            Задонатити на пікап
+          </a>
+          <a href="#mission" class="inline-flex items-center justify-center px-5 py-3 rounded-full border border-zinc-800 text-zinc-300 text-sm hover:border-zinc-600 hover:text-white transition-colors">
+            Деталі задачі
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Visual -->
+      <div class="lg:col-span-6 reveal">
+        <div class="relative group rounded-3xl overflow-hidden border border-zinc-800/90 bg-zinc-950 shadow-2xl">
+          <img src="/pickup-hero.jpg" alt="Тактичний повнопривідний пікап 4x4" class="w-full h-[320px] sm:h-[420px] object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#090a09] via-transparent to-transparent opacity-80"></div>
+          <div class="absolute bottom-4 left-5 right-5 flex items-center justify-between text-xs font-mono text-zinc-300">
+            <span class="px-2.5 py-1 rounded bg-black/60 backdrop-blur border border-white/10">4×4 • Дизель • Посилена підвіска</span>
+            <span class="px-2.5 py-1 rounded bg-black/60 backdrop-blur border border-white/10 text-lime-300">1 РР / 225 ОРБ</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Mission Specs Strip -->
+    <section id="mission" class="grid grid-cols-1 md:grid-cols-3 gap-4 reveal">
+      <div class="card-hover p-6 rounded-2xl bg-zinc-900/40 border border-zinc-800/80 space-y-2">
+        <div class="text-xs font-mono text-lime-400">01 / РОЗВІДКА</div>
+        <h3 class="text-lg font-medium text-white">Швидкий вихід групи</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">Оперативне перекидання особового складу та спорядження на ділянки без доріг і в складну погоду.</p>
+      </div>
+      <div class="card-hover p-6 rounded-2xl bg-zinc-900/40 border border-zinc-800/80 space-y-2">
+        <div class="text-xs font-mono text-lime-400">02 / ЛОГІСТИКА</div>
+        <h3 class="text-lg font-medium text-white">Доставка БК і засобів</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">Вантажний кузов дозволяє перевозити дрони, генератори, боєкомплект та інженерне майно.</p>
+      </div>
+      <div class="card-hover p-6 rounded-2xl bg-zinc-900/40 border border-zinc-800/80 space-y-2">
+        <div class="text-xs font-mono text-lime-400">03 / ЖИВУЧІСТЬ</div>
+        <h3 class="text-lg font-medium text-white">Евакуація з «сірої»</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">Повний привід 4×4 та високий кліренс дають шанс швидко вивезти поранених по багнюці й колії.</p>
+      </div>
+    </section>
+
+    <!-- Donate Section -->
+    <section id="donate" class="reveal rounded-3xl bg-zinc-900/50 border border-zinc-800 p-6 sm:p-10 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-zinc-800 pb-6">
+        <div class="space-y-1.5">
+          <div class="text-xs font-mono uppercase tracking-widest text-lime-400">Реквізити збору</div>
+          <h2 class="text-2xl sm:text-3xl font-semibold text-white">Кожен донат наближає машину до фронту</h2>
+        </div>
+        <a id="jarLink" href="https://send.monobank.ua/jar/replace-with-real-jar" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-white text-zinc-950 font-semibold text-sm hover:bg-zinc-200 transition-colors shrink-0">
+          Відкрити Банку Monobank ↗
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+        <button data-copy="5375 4141 0000 0000" class="copy-card group text-left p-5 rounded-2xl bg-zinc-950/80 border border-zinc-800 hover:border-lime-400/50 transition-all cursor-pointer">
+          <div class="flex items-center justify-between text-xs font-mono text-zinc-500 mb-2">
+            <span>КАРТКА MONOBANK</span>
+            <span class="text-lime-400 opacity-75 group-hover:opacity-100">Копіювати</span>
+          </div>
+          <div class="font-mono text-base text-zinc-100 tracking-wide">5375 4141 0000 0000</div>
+        </button>
+
+        <button data-copy="UA213220010000026201234567890" class="copy-card group text-left p-5 rounded-2xl bg-zinc-950/80 border border-zinc-800 hover:border-lime-400/50 transition-all cursor-pointer">
+          <div class="flex items-center justify-between text-xs font-mono text-zinc-500 mb-2">
+            <span>IBAN (UAH)</span>
+            <span class="text-lime-400 opacity-75 group-hover:opacity-100">Копіювати</span>
+          </div>
+          <div class="font-mono text-sm text-zinc-100 truncate">UA213220010000026201234567890</div>
+        </button>
+
+        <button data-copy="TYourTronWalletAddressHere123456" class="copy-card group text-left p-5 rounded-2xl bg-zinc-950/80 border border-zinc-800 hover:border-lime-400/50 transition-all cursor-pointer">
+          <div class="flex items-center justify-between text-xs font-mono text-zinc-500 mb-2">
+            <span>USDT (TRC-20)</span>
+            <span class="text-lime-400 opacity-75 group-hover:opacity-100">Копіювати</span>
+          </div>
+          <div class="font-mono text-sm text-zinc-100 truncate">TYourTronWalletAddressHere123456</div>
+        </button>
+      </div>
+    </section>
+
+    <footer class="pt-4 pb-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-zinc-500 border-t border-zinc-900">
+      <span>1-ша розвідувальна рота • 225 ОРБ</span>
+      <span>Звітність після закриття збору та передачі авто</span>
+    </footer>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-full bg-lime-400 text-zinc-950 text-xs font-mono font-semibold shadow-xl translate-y-4 opacity-0 pointer-events-none transition-all duration-300">
+    Скопійовано в буфер
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
