@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>225 ОРБ • 1-ша розвідувальна рота — Збір на пікап 4×4</title>
-  <meta name="description" content="1-ша розвідувальна рота 225-го розвідувального батальйону збирає на повнопривідний пікап для виконання бойових завдань." />
-  <meta property="og:title" content="225 ОРБ • 1-ша розвідувальна рота — Пікап 4×4" />
+  <title>225 ОШП РБ • 1-ша розвідувальна рота — Збір на пікап 4×4</title>
+  <meta name="description" content="225 ОШП РБ, 1-ша розвідувальна рота збирає на повнопривідний пікап для виконання бойових завдань." />
+  <meta property="og:title" content="225 ОШП РБ • 1-ша розвідувальна рота — Пікап 4×4" />
   <meta property="og:description" content="Збір на повнопривідний пікап для виконання бойових завдань." />
   <meta property="og:image" content="/pickup-hero.jpg" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -25,12 +25,20 @@
           <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-lime-400"></span>
         </span>
         <span class="text-xs font-mono uppercase tracking-[0.2em] text-zinc-300">
-          225 ОРБ • 1-ша розвідувальна рота
+          225 ОШП РБ • 1-ша розвідувальна рота
         </span>
       </div>
-      <a href="#donate" class="text-xs font-mono uppercase tracking-widest px-4 py-2 rounded-full border border-zinc-700/80 text-zinc-200 hover:border-lime-400/70 hover:text-lime-300 transition-colors">
-        Підтримати
-      </a>
+      <div class="flex items-center gap-2">
+        <a href="#reports" class="text-xs font-mono uppercase tracking-widest px-3.5 py-2 rounded-full border border-zinc-800 text-zinc-400 hover:border-zinc-600 hover:text-zinc-200 transition-colors">
+          Звітність
+        </a>
+        <a href="/admin.html" class="text-xs font-mono uppercase tracking-widest px-3.5 py-2 rounded-full border border-zinc-800 text-zinc-400 hover:border-zinc-600 hover:text-zinc-200 transition-colors">
+          Адмінка
+        </a>
+        <a href="#donate" class="text-xs font-mono uppercase tracking-widest px-4 py-2 rounded-full border border-zinc-700/80 text-zinc-200 hover:border-lime-400/70 hover:text-lime-300 transition-colors">
+          Підтримати
+        </a>
+      </div>
     </header>
 
     <!-- Hero Section -->
@@ -47,7 +55,7 @@
         </h1>
 
         <p class="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-xl">
-          <strong class="text-zinc-200 font-medium">1-ша розвідувальна рота 225-го розвідувального батальйону</strong> збирає на надійний повнопривідний пікап для виконання бойових завдань, виходу на позиції та евакуації.
+          <strong class="text-zinc-200 font-medium">225 ОШП РБ, 1-ша розвідувальна рота</strong> збирає на надійний повнопривідний пікап для виконання бойових завдань, виходу на позиції та евакуації.
         </p>
 
         <!-- Live Progress Box -->
@@ -90,7 +98,7 @@
           <div class="absolute inset-0 bg-gradient-to-t from-[#090a09] via-transparent to-transparent opacity-80"></div>
           <div class="absolute bottom-4 left-5 right-5 flex items-center justify-between text-xs font-mono text-zinc-300">
             <span class="px-2.5 py-1 rounded bg-black/60 backdrop-blur border border-white/10">4×4 • Дизель • Посилена підвіска</span>
-            <span class="px-2.5 py-1 rounded bg-black/60 backdrop-blur border border-white/10 text-lime-300">1 РР / 225 ОРБ</span>
+            <span class="px-2.5 py-1 rounded bg-black/60 backdrop-blur border border-white/10 text-lime-300">225 ОШП РБ • 1 РР</span>
           </div>
         </div>
       </div>
@@ -154,8 +162,38 @@
       </div>
     </section>
 
+    <!-- Reports & Video Section -->
+    <section id="reports" class="reveal space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <div class="text-xs font-mono uppercase tracking-widest text-lime-400">Прозорість</div>
+          <h2 class="text-2xl sm:text-3xl font-semibold text-white">Звітність та відео</h2>
+        </div>
+        <span class="text-xs font-mono text-zinc-500">Оновлюється через Адмінку</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Video Embed Card -->
+        <div class="lg:col-span-6 rounded-3xl overflow-hidden bg-zinc-900/50 border border-zinc-800 p-4 space-y-3">
+          <div class="flex items-center justify-between text-xs font-mono text-zinc-400 px-1">
+            <span>ВІДЕОЗВІТ / ЗВЕРНЕННЯ</span>
+            <span class="text-lime-400">225 ОШП РБ</span>
+          </div>
+          <div id="videoContainer" class="relative w-full aspect-video rounded-2xl overflow-hidden bg-zinc-950 border border-zinc-800/80 flex items-center justify-center">
+            <div class="text-center px-6 space-y-2">
+              <div class="text-xs font-mono uppercase tracking-widest text-zinc-500">Відео ще не додано</div>
+              <p class="text-xs text-zinc-400">Встав посилання на YouTube або .mp4 у <a href="/admin.html" class="text-lime-400 underline">Адмінці</a>, і плеєр з’явиться тут.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reports List -->
+        <div id="reportsList" class="lg:col-span-6 space-y-3"></div>
+      </div>
+    </section>
+
     <footer class="pt-4 pb-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-zinc-500 border-t border-zinc-900">
-      <span>1-ша розвідувальна рота • 225 ОРБ</span>
+      <span>225 ОШП РБ • 1-ша розвідувальна рота</span>
       <span>Звітність після закриття збору та передачі авто</span>
     </footer>
   </div>

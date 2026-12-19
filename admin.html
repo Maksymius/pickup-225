@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Адмінка • 225 ОШП РБ — 1-ша розвідувальна рота</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body class="bg-[#090a09] text-zinc-100 antialiased min-h-screen topo-grid">
+  <div class="max-w-5xl mx-auto px-5 sm:px-8 py-8 space-y-8">
+    <!-- Top Header -->
+    <header class="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-800/80 pb-5">
+      <div class="flex items-center gap-3">
+        <span class="h-2.5 w-2.5 rounded-full bg-lime-400"></span>
+        <div>
+          <div class="text-xs font-mono uppercase tracking-[0.2em] text-zinc-400">225 ОШП РБ • 1-ша розвідувальна рота</div>
+          <h1 class="text-lg font-semibold text-white">Панель керування збором</h1>
+        </div>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <button id="resetBtn" type="button" class="text-xs font-mono uppercase tracking-wider px-3.5 py-2 rounded-full border border-zinc-800 text-zinc-400 hover:border-red-500/50 hover:text-red-300 transition-colors cursor-pointer">
+          Скинути
+        </button>
+        <a href="/" class="text-xs font-mono uppercase tracking-wider px-4 py-2 rounded-full bg-lime-400 text-zinc-950 font-semibold hover:bg-lime-300 transition-colors">
+          ← На лендінг
+        </a>
+      </div>
+    </header>
+
+    <!-- KPI Strip -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="p-5 rounded-2xl bg-zinc-900/60 backdrop-blur border border-zinc-800/90 space-y-1">
+        <div class="text-[11px] font-mono uppercase tracking-widest text-zinc-500">Зібрано</div>
+        <div id="kpiRaised" class="text-2xl font-mono font-semibold text-lime-300">0 ₴</div>
+      </div>
+      <div class="p-5 rounded-2xl bg-zinc-900/60 backdrop-blur border border-zinc-800/90 space-y-1">
+        <div class="text-[11px] font-mono uppercase tracking-widest text-zinc-500">Залишилось до цілі</div>
+        <div id="kpiRemaining" class="text-2xl font-mono font-semibold text-white">0 ₴</div>
+      </div>
+      <div class="p-5 rounded-2xl bg-zinc-900/60 backdrop-blur border border-zinc-800/90 space-y-1">
+        <div class="text-[11px] font-mono uppercase tracking-widest text-zinc-500">Прогрес</div>
+        <div id="kpiPercent" class="text-2xl font-mono font-semibold text-emerald-400">0%</div>
+      </div>
+    </section>
+
+    <!-- Main Forms Grid -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Left: Campaign Numbers & Requisites -->
+      <form id="adminForm" class="lg:col-span-7 p-6 rounded-3xl bg-zinc-900/50 border border-zinc-800 space-y-5">
+        <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+          <h2 class="text-base font-semibold text-white">Параметри збору та реквізити</h2>
+          <span class="text-[11px] font-mono text-zinc-500">Автосинхронізація з лендінгом</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+          <div>
+            <label class="block text-xs font-mono text-zinc-400 mb-1.5">Зібрано (₴)</label>
+            <input id="inpRaised" type="number" min="0" required class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 font-mono text-white focus:outline-none focus:border-lime-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-mono text-zinc-400 mb-1.5">Ціль збору (₴)</label>
+            <input id="inpGoal" type="number" min="1" required class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 font-mono text-white focus:outline-none focus:border-lime-400" />
+          </div>
+        </div>
+
+        <div class="space-y-3 text-sm">
+          <div>
+            <label class="block text-xs font-mono text-zinc-400 mb-1.5">Посилання на Банку Monobank</label>
+            <input id="inpJarUrl" type="url" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 font-mono text-xs text-zinc-200 focus:outline-none focus:border-lime-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-mono text-zinc-400 mb-1.5">Картка Monobank</label>
+            <input id="inpCard" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 font-mono text-xs text-zinc-200 focus:outline-none focus:border-lime-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-mono text-zinc-400 mb-1.5">IBAN (UAH)</label>
+            <input id="inpIban" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 font-mono text-xs text-zinc-200 focus:outline-none focus:border-lime-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-mono text-zinc-400 mb-1.5">USDT (TRC-20)</label>
+            <input id="inpUsdt" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 font-mono text-xs text-zinc-200 focus:outline-none focus:border-lime-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-mono text-zinc-400 mb-1.5">Посилання на відеозвіт (YouTube / Shorts / .mp4)</label>
+            <input id="inpVideoUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 font-mono text-xs text-zinc-200 focus:outline-none focus:border-lime-400" />
+          </div>
+        </div>
+
+        <button type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-full bg-lime-400 text-zinc-950 font-semibold text-sm hover:bg-lime-300 transition-colors cursor-pointer">
+          Зберегти зміни
+        </button>
+      </form>
+
+      <!-- Right: Quick Top-up & Status -->
+      <div class="lg:col-span-5 space-y-5">
+        <div class="p-6 rounded-3xl bg-zinc-900/50 border border-zinc-800 space-y-4">
+          <h2 class="text-base font-semibold text-white">Швидко додати надходження</h2>
+          <p class="text-xs text-zinc-400">Зручно фіксувати готівку або перекази, які прийшли поза основною Банкою.</p>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-add="1000" class="quick-add py-2 rounded-xl border border-zinc-800 bg-zinc-950 hover:border-lime-400/60 text-xs font-mono text-zinc-200 cursor-pointer">+1 000 ₴</button>
+            <button type="button" data-add="5000" class="quick-add py-2 rounded-xl border border-zinc-800 bg-zinc-950 hover:border-lime-400/60 text-xs font-mono text-zinc-200 cursor-pointer">+5 000 ₴</button>
+            <button type="button" data-add="10000" class="quick-add py-2 rounded-xl border border-zinc-800 bg-zinc-950 hover:border-lime-400/60 text-xs font-mono text-zinc-200 cursor-pointer">+10 000 ₴</button>
+          </div>
+        </div>
+
+        <form id="reportForm" class="p-6 rounded-3xl bg-zinc-900/50 border border-zinc-800 space-y-3">
+          <h2 class="text-base font-semibold text-white">Додати звіт / етап</h2>
+          <input id="repTitle" type="text" required placeholder="Напр: Закуплено грязьову гуму" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-zinc-100 focus:outline-none focus:border-lime-400" />
+          <div class="grid grid-cols-2 gap-2">
+            <select id="repStatus" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-zinc-200 focus:outline-none focus:border-lime-400">
+              <option value="Виконано">Виконано</option>
+              <option value="У процесі">У процесі</option>
+            </select>
+            <input id="repAmount" type="text" placeholder="Сума (напр. 18 000 ₴)" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 font-mono text-xs text-zinc-100 focus:outline-none focus:border-lime-400" />
+          </div>
+          <input id="repNote" type="text" placeholder="Короткий опис або номер чеку" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-zinc-100 focus:outline-none focus:border-lime-400" />
+          <button type="submit" class="w-full py-2 rounded-full border border-lime-400/60 text-lime-300 hover:bg-lime-400 hover:text-zinc-950 font-semibold text-xs transition-colors cursor-pointer">
+            Опублікувати звіт
+          </button>
+        </form>
+
+        <div class="p-6 rounded-3xl bg-zinc-900/50 border border-zinc-800 space-y-2 text-xs text-zinc-400">
+          <div class="font-mono uppercase tracking-widest text-lime-400">Примітка для Vercel</div>
+          <p class="leading-relaxed">
+            Зараз зміни зберігаються локально у браузері (<code class="text-zinc-200">localStorage</code>) для миттєвого тесту. Для постійного збереження між усіма користувачами на Vercel достатньо підключити <strong class="text-zinc-200">Supabase</strong> або <strong class="text-zinc-200">Upstash Redis</strong> у <code class="text-zinc-200">/api/jar-status.js</code>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Toast -->
+  <div id="adminToast" class="fixed bottom-6 right-6 px-4 py-2.5 rounded-full bg-lime-400 text-zinc-950 text-xs font-mono font-semibold shadow-xl translate-y-4 opacity-0 pointer-events-none transition-all duration-300">
+    Збережено
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'pickup225_state';
+    const DEFAULTS = {
+      goal: 380000,
+      raised: 214500,
+      jarUrl: 'https://send.monobank.ua/jar/replace-with-real-jar',
+      card: '5375 4141 0000 0000',
+      iban: 'UA213220010000026201234567890',
+      usdt: 'TYourTronWalletAddressHere123456',
+      videoUrl: '',
+      reports: []
+    };
+
+    function getState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...DEFAULTS, ...JSON.parse(raw) } : { ...DEFAULTS };
+      } catch {
+        return { ...DEFAULTS };
+      }
+    }
+
+    function saveState(st) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+      render(st);
+    }
+
+    function fmt(n) {
+      return `${Number(n).toLocaleString('uk-UA')} ₴`;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('adminToast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-4');
+      setTimeout(() => t.classList.add('opacity-0', 'translate-y-4'), 1800);
+    }
+
+    function render(st) {
+      const pct = Math.min(100, Math.round((st.raised / st.goal) * 100));
+      const rem = Math.max(0, st.goal - st.raised);
+
+      document.getElementById('kpiRaised').textContent = fmt(st.raised);
+      document.getElementById('kpiRemaining').textContent = fmt(rem);
+      document.getElementById('kpiPercent').textContent = `${pct}%`;
+
+      document.getElementById('inpRaised').value = st.raised;
+      document.getElementById('inpGoal').value = st.goal;
+      document.getElementById('inpJarUrl').value = st.jarUrl;
+      document.getElementById('inpCard').value = st.card;
+      document.getElementById('inpIban').value = st.iban;
+      document.getElementById('inpUsdt').value = st.usdt;
+      document.getElementById('inpVideoUrl').value = st.videoUrl || '';
+    }
+
+    document.getElementById('adminForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const prev = getState();
+      const next = {
+        ...prev,
+        raised: Number(document.getElementById('inpRaised').value) || 0,
+        goal: Math.max(1, Number(document.getElementById('inpGoal').value) || 380000),
+        jarUrl: document.getElementById('inpJarUrl').value.trim() || DEFAULTS.jarUrl,
+        card: document.getElementById('inpCard').value.trim() || DEFAULTS.card,
+        iban: document.getElementById('inpIban').value.trim() || DEFAULTS.iban,
+        usdt: document.getElementById('inpUsdt').value.trim() || DEFAULTS.usdt,
+        videoUrl: document.getElementById('inpVideoUrl').value.trim()
+      };
+      saveState(next);
+      showToast('Збережено!');
+    });
+
+    document.getElementById('reportForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const st = getState();
+      const reports = Array.isArray(st.reports) ? st.reports : [];
+      reports.unshift({
+        date: new Date().toISOString().slice(0, 10),
+        title: document.getElementById('repTitle').value.trim(),
+        status: document.getElementById('repStatus').value,
+        amount: document.getElementById('repAmount').value.trim(),
+        note: document.getElementById('repNote').value.trim()
+      });
+      st.reports = reports;
+      saveState(st);
+      e.target.reset();
+      showToast('Звіт додано!');
+    });
+
+    document.querySelectorAll('.quick-add').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const st = getState();
+        st.raised += Number(btn.dataset.add);
+        saveState(st);
+        showToast(`Додано +${fmt(btn.dataset.add)}`);
+      });
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      render({ ...DEFAULTS });
+      showToast('Скинуто до початкових');
+    });
+
+    render(getState());
+  </script>
+</body>
+</html>

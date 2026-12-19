@@ -109,7 +109,84 @@ function initCopyButtons() {
   });
 }
 
-// 5. Fetch live jar status from Vercel /api/jar-status (with local preview fallback)
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, (s) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  }[s]));
+}
+
+function toYouTubeEmbed(url) {
+  try {
+    const u = new URL(url);
+    if (u.hostname.includes('youtu.be')) {
+      return `https://www.youtube.com/embed/${u.pathname.slice(1)}`;
+    }
+    if (u.hostname.includes('youtube.com')) {
+      if (u.pathname.startsWith('/shorts/')) {
+        return `https://www.youtube.com/embed/${u.pathname.split('/')[2]}`;
+      }
+      const v = u.searchParams.get('v');
+      if (v) return `https://www.youtube.com/embed/${v}`;
+      if (u.pathname.startsWith('/embed/')) return url;
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+function renderVideoAndReports(localOverride) {
+  const videoBox = document.getElementById('videoContainer');
+  const videoUrl = localOverride?.videoUrl?.trim();
+  if (videoBox && videoUrl) {
+    const ytEmbed = toYouTubeEmbed(videoUrl);
+    if (ytEmbed) {
+      videoBox.innerHTML = `<iframe src="${escapeHtml(ytEmbed)}" class="w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    } else {
+      videoBox.innerHTML = `<video src="${escapeHtml(videoUrl)}" controls playsinline class="w-full h-full object-cover"></video>`;
+    }
+  }
+
+  const defaultReports = [
+    {
+      date: '2026-12-16',
+      title: 'Підбір та огляд пікапа 4×4',
+      status: 'Виконано',
+      amount: '15 000 ₴',
+      note: 'Перевірено раму, дизельний двигун і роздатку. Авто зарезервовано під 1-шу розвідувальну роту.',
+    },
+    {
+      date: '2026-12-19',
+      title: 'Комплект грязьової гуми та ТО',
+      status: 'У процесі',
+      amount: '32 000 ₴',
+      note: 'Замовлено фільтри, масла, ремені та позашляхову гуму перед виїздом на позиції.',
+    },
+  ];
+
+  const reports = localOverride?.reports?.length ? localOverride.reports : defaultReports;
+  const listEl = document.getElementById('reportsList');
+  if (listEl) {
+    listEl.innerHTML = reports
+      .map(
+        (r) => `
+      <div class="p-4 rounded-2xl bg-zinc-900/50 border border-zinc-800/90 space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-medium text-white text-sm">${escapeHtml(r.title)}</span>
+          <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-zinc-800 text-lime-300 shrink-0">${escapeHtml(r.status)}</span>
+        </div>
+        ${r.note ? `<p class="text-xs text-zinc-400 leading-relaxed">${escapeHtml(r.note)}</p>` : ''}
+        <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500 pt-1">
+          <span>${escapeHtml(r.date || '')}</span>
+          ${r.amount ? `<span class="text-zinc-300">${escapeHtml(r.amount)}</span>` : ''}
+        </div>
+      </div>`
+      )
+      .join('');
+  }
+}
+
+// 5. Fetch live jar status from Vercel /api/jar-status (with localStorage/demo fallback)
 async function loadJarStatus() {
   const raisedEl = document.getElementById('raisedAmount');
   const goalEl = document.getElementById('goalAmount');
@@ -117,14 +194,46 @@ async function loadJarStatus() {
   const pctEl = document.getElementById('progressPercent');
   const badgeEl = document.getElementById('sourceBadge');
 
-  let data = { source: 'demo', goal: 380000, raised: 214500 };
+  let localOverride = null;
+  try {
+    const raw = localStorage.getItem('pickup225_state');
+    if (raw) localOverride = JSON.parse(raw);
+  } catch {
+    // ignore storage errors
+  }
+
+  renderVideoAndReports(localOverride);
+
+  let data = {
+    source: 'demo',
+    goal: localOverride?.goal ?? 380000,
+    raised: localOverride?.raised ?? 214500,
+  };
+
   try {
     const res = await fetch('/api/jar-status');
     if (res.ok) {
-      data = await res.json();
+      const apiData = await res.json();
+      if (apiData.source === 'monobank' || !localOverride) {
+        data = apiData;
+      }
     }
   } catch {
     // Fallback for static preview without serverless runtime
+  }
+
+  if (localOverride) {
+    const jarLink = document.getElementById('jarLink');
+    if (jarLink && localOverride.jarUrl) jarLink.href = localOverride.jarUrl;
+    const copyCards = document.querySelectorAll('.copy-card');
+    const values = [localOverride.card, localOverride.iban, localOverride.usdt];
+    copyCards.forEach((card, i) => {
+      if (values[i]) {
+        card.dataset.copy = values[i];
+        const valEl = card.querySelector('div:last-child');
+        if (valEl) valEl.textContent = values[i];
+      }
+    });
   }
 
   const pct = Math.min(100, Math.round((data.raised / data.goal) * 100));
@@ -138,7 +247,11 @@ async function loadJarStatus() {
   if (pctEl) pctEl.textContent = `${pct}% зібрано`;
   if (badgeEl) {
     badgeEl.textContent =
-      data.source === 'monobank' ? 'Дані: Monobank API (live)' : 'Демо-режим (підключи MONO_TOKEN у Vercel)';
+      data.source === 'monobank'
+        ? 'Дані: Monobank API (live)'
+        : localOverride
+          ? 'Локально оновлено через Адмінку'
+          : 'Демо-режим (підключи MONO_TOKEN у Vercel)';
   }
 }
 
